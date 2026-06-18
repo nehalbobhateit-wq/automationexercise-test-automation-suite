@@ -1,0 +1,51 @@
+package testscript;
+
+import java.sql.Driver;
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.Wait;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
+
+public class TestScript1 {
+	static WebDriver driver = new ChromeDriver();
+
+	@BeforeClass
+	void setup() {
+		driver.get("");
+		driver.manage().window().maximize();
+
+	}
+
+	@Test(priority = 1)
+	void testHomePage() {
+		Assert.assertEquals(
+				driver.findElement(By.cssSelector("img[alt='Website for automation practice']")).isDisplayed(), true);
+	}
+
+	@Test(priority = 2)
+	void testNewUserSignUp() {
+		driver.findElement(By.cssSelector("a[href=\"/login\"]")).click();
+		Assert.assertEquals(driver.findElement(By.cssSelector("div[class=\"signup-form\"] h2")).isDisplayed(), true);
+	}
+
+	@Test(priority = 3)
+	void testEnterAccountInformation() {
+		driver.findElement(By.cssSelector("input[placeholder=\"Name\"]")).sendKeys("Azeez");
+		driver.findElement(By.cssSelector("input[data-qa=\"signup-email\"]")).sendKeys("Azeez@123.gmail.com");
+		driver.findElement(By.cssSelector("button[data-qa=\"signup-button\"]")).click();
+		Assert.assertEquals(
+				driver.findElement(By.cssSelector("div[class=\"login-form\"] >h2[class=\"title text-center\"] b"))
+						.isDisplayed(),
+				true);
+	}
+
+}
